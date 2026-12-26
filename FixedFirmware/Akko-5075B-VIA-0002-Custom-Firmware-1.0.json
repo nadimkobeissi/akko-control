@@ -1,0 +1,299 @@
+{
+  "firmware": "Custom Firmware 1.0",
+  "board": "Akko 5075B VIA ANSI, 342D:E4D7, USB revision 0002",
+  "status": "Tested on a physical Akko 5075B VIA and in ARM emulation.",
+  "debounce": {
+    "press_ms": 5,
+    "release_ms": 8,
+    "scope": "per switch",
+    "runtime_adjustable": false
+  },
+  "additional_ram_reserved": 416,
+  "thumb_code_bytes": 3732,
+  "toolchain": "Arm GNU 13.3.rel1, Capstone 5.0.9, Unicorn 2.1.4",
+  "source_sha256": {
+    "fix.c": "3947bad579fa52752e1cd7b2c82054d90f4abd013e05923bf6c1511d43607887",
+    "bridge.S": "afb211c1faece34666553521ccf44953f053587dc033cebef1596bc6bbc6c824",
+    "patch.ld": "90b2b50d5fbb4bfefb194d888b3025d2269f7e39e4ae15dea10c2878c9c57ef4",
+    "build.py": "b9ce1ec50e2f0d7804ed8ae89b72bbd2c5677729041ff3469d095876f664c92b",
+    "build.sh": "67512098454de98d5bcd31d31e898d1b3469d348b5369e90ad733546ce1df324",
+    "verify.py": "7e2bb89df5577b8edae237547df7193af12bd9eb9196494e4253f4c839e3157c",
+    "audit.py": "f881198f6ad8d0b0350ff1149457111d208004659ced9e18c65fe3fe3be42957",
+    "power.py": "98a18c5842b329fff6086c8be199a50aa54d7ff50122dcda85447ad8714f8012",
+    "via_board.py": "37e84c7893f6bd49aa2fdfa3fe4b080ac70c4efa8791488c9f2fdfbb2311fb0a",
+    "Simulate.swift": "3463f118170ccb0d2a38f76c8cc781b0301c3390d51d4b6edb930bf90681bf4b",
+    "SimulateVIA.swift": "4be5dab6ca6691b4ed380381a521c3e544736b41c89588045e986967b712e5b9",
+    "simulate.sh": "d1752ec7ccc3b9abb75d04e0df5c67828ba303c37a6f19b5208768e5fe3a2e80"
+  },
+  "original_sha256": "862b60b79aec7d8dc56c9dcd18e3c91bab334e64c3d891ad4b64503baa7b28a1",
+  "installed_flash_sha256": "15fbe3f462b02fb54949e050eff08742a127805bfee46cbcdbfc409969c89ef9",
+  "install_file_sha256": "ab40a45401607538a51e90121f2e3870b101f1afb7761595b7e953c1023f35e2",
+  "install_bytes": 85760,
+  "page_size": 256,
+  "bytes": 262144,
+  "edits": [
+    {
+      "offset": "0x12d3c",
+      "size": 4,
+      "purpose": "zero-initialized RAM end"
+    },
+    {
+      "offset": "0xe768",
+      "size": 4,
+      "purpose": "heap start"
+    },
+    {
+      "offset": "0x7e3e",
+      "size": 4,
+      "purpose": "reset_matrix"
+    },
+    {
+      "offset": "0x7e9c",
+      "size": 4,
+      "purpose": "debounce_keys"
+    },
+    {
+      "offset": "0x3f20",
+      "size": 2,
+      "purpose": "Count up to 90 held keys"
+    },
+    {
+      "offset": "0x2448",
+      "size": 4,
+      "purpose": "matrix_idle"
+    },
+    {
+      "offset": "0x24d6",
+      "size": 4,
+      "purpose": "clear_on_switch"
+    },
+    {
+      "offset": "0x5140",
+      "size": 4,
+      "purpose": "status_elapsed"
+    },
+    {
+      "offset": "0x29c0",
+      "size": 4,
+      "purpose": "main_enabled"
+    },
+    {
+      "offset": "0x2fde",
+      "size": 4,
+      "purpose": "via_custom"
+    },
+    {
+      "offset": "0x3c20",
+      "size": 4,
+      "purpose": "start_lights"
+    },
+    {
+      "offset": "0x3c24",
+      "size": 2,
+      "purpose": "Resume after lighting setup"
+    },
+    {
+      "offset": "0x30a8",
+      "size": 4,
+      "purpose": "rollover_bridge"
+    },
+    {
+      "offset": "0x30ac",
+      "size": 2,
+      "purpose": "VIA rollover command response"
+    },
+    {
+      "offset": "0x7450",
+      "size": 4,
+      "purpose": "send_and_set_rollover"
+    },
+    {
+      "offset": "0x683e",
+      "size": 4,
+      "purpose": "action_bridge"
+    },
+    {
+      "offset": "0x684a",
+      "size": 4,
+      "purpose": "action_bridge"
+    },
+    {
+      "offset": "0x2d04",
+      "size": 2,
+      "purpose": "Preserve released keycode"
+    },
+    {
+      "offset": "0x2d0c",
+      "size": 4,
+      "purpose": "usb_release_keycode"
+    },
+    {
+      "offset": "0x2d1a",
+      "size": 2,
+      "purpose": "Preserve released keycode"
+    },
+    {
+      "offset": "0x2d22",
+      "size": 4,
+      "purpose": "usb_release_keycode"
+    },
+    {
+      "offset": "0x11674",
+      "size": 4,
+      "purpose": "media_bridge"
+    },
+    {
+      "offset": "0x1160e",
+      "size": 4,
+      "purpose": "modifier_bridge"
+    },
+    {
+      "offset": "0x11660",
+      "size": 4,
+      "purpose": "queue_control"
+    },
+    {
+      "offset": "0x118a4",
+      "size": 4,
+      "purpose": "queue_control"
+    },
+    {
+      "offset": "0x118d2",
+      "size": 4,
+      "purpose": "queue_control"
+    },
+    {
+      "offset": "0x10d12",
+      "size": 4,
+      "purpose": "queue_control"
+    },
+    {
+      "offset": "0x111fa",
+      "size": 4,
+      "purpose": "exhausted_retries"
+    },
+    {
+      "offset": "0x1109c",
+      "size": 4,
+      "purpose": "reconnect_bridge"
+    },
+    {
+      "offset": "0x111de",
+      "size": 4,
+      "purpose": "Radio timeout across tick wrap"
+    },
+    {
+      "offset": "0x114fe",
+      "size": 4,
+      "purpose": "Bluetooth elapsed time across wrap"
+    },
+    {
+      "offset": "0x114c6",
+      "size": 4,
+      "purpose": "Receiver elapsed time across wrap"
+    },
+    {
+      "offset": "0xc976",
+      "size": 4,
+      "purpose": "brightness_read"
+    },
+    {
+      "offset": "0xca4e",
+      "size": 4,
+      "purpose": "brightness_read"
+    },
+    {
+      "offset": "0xca9e",
+      "size": 4,
+      "purpose": "brightness_matrix"
+    },
+    {
+      "offset": "0x6450",
+      "size": 4,
+      "purpose": "process_with_release"
+    },
+    {
+      "offset": "0x643a",
+      "size": 4,
+      "purpose": "key_for_record"
+    },
+    {
+      "offset": "0x6a08",
+      "size": 4,
+      "purpose": "action_for_record"
+    },
+    {
+      "offset": "0x1157c",
+      "size": 4,
+      "purpose": "key_bridge"
+    },
+    {
+      "offset": "0x111b2",
+      "size": 4,
+      "purpose": "flush_reports"
+    },
+    {
+      "offset": "0x111b6",
+      "size": 2,
+      "purpose": "flush epilogue"
+    },
+    {
+      "offset": "0x11872",
+      "size": 4,
+      "purpose": "retry_slots"
+    },
+    {
+      "offset": "0x1188c",
+      "size": 4,
+      "purpose": "retry_bitmap"
+    },
+    {
+      "offset": "0x14000",
+      "size": 3732,
+      "purpose": "new Thumb code"
+    }
+  ],
+  "tests": [
+    "Full 256 KiB image with changes restricted to the listed regions",
+    "Stock startup zeroes the extra 416 bytes and the heap starts after them",
+    "Full GPIO scan of a bouncing N produced two stock presses and one patched press",
+    "Joined scanner and scheduled report tests match the USB and receiver double press, with one Bluetooth press",
+    "90 matrix positions in USB, BT1, BT2, BT3 and receiver modes",
+    "Independent debounce, legitimate repeats, timer wrap and 90 simultaneous edges",
+    "Stock repeated N remained held across six taps after a filtered release",
+    "All 74 base-layer ordinary usages recover in all four wireless modes, six retaps each",
+    "Filtered releases and wake-path reset clear stale keys, modifiers and pending timers",
+    "161 ordinary wireless usages, 8 modifiers, duplicate cleanup and rollover boundaries",
+    "A full transmit queue loses both release reports on stock and retries both on custom firmware",
+    "Vendor clear-all path also retries both report types",
+    "Cortex-M priority mask is restored on return from report updates",
+    "Wired key events retain the original dispatch results for all 74 ordinary base usages",
+    "Five-key hold, last release, pending debounce and forced power transitions in five modes",
+    "All eight sleep selections, their expiration boundaries and RGB recording override",
+    "USB key-up before changing rollover in either direction and through both vendor input gates",
+    "Pending rollover cancellation, modifier-only changes and NKRO prefix cleanup at the USB endpoint",
+    "Overlapping volume and system keys on USB, and overlapping volume keys over wireless",
+    "27 media usages, three system keys and queue recovery without replaying pointer motion",
+    "Wireless scheduling at the precise tick deadline across 32-bit wrap",
+    "All 151 side and 105 main brightness levels round-trip, 256 inputs per zone, unchanged color",
+    "450 factory assignments, 10 dial actions, 360 color slots and all keymap, color and macro chunks",
+    "Live N-to-A remap releases N first and matrix reset drops held Fn while retaining a selected layer",
+    "Full record dispatch across Fn transitions for every base typing key, plus both dial directions",
+    "Macro release preserves a held key, all 16 slots execute down, up, delay and tap, and incomplete writes stay muted",
+    "Immediate reconnect retaps, sub-poll transitions for 161 keys, eight modifiers, overflow and GUI lock",
+    "Full radio task with 51 unanswered attempts, neutral report on reconnect and timeout at wrap",
+    "Clear-all and reconnect cover five report types without replaying a lost press",
+    "USB to each wireless mode and back, no stale Shift or N on either USB endpoint",
+    "Simulated SPI settings survive stock-to-patched restart, journal compaction and stock rollback",
+    "3,200 uneven scan samples agree with a per-contact 5 ms press and 8 ms release reference",
+    "4,800 randomized overlapping wireless events agree with the simulated host, including overflow",
+    "Reproduced original backlight reactivation after VIA off, Bluetooth switch and sleep",
+    "Both lighting zones in either edit order across restart and wake on all four wireless links",
+    "Older mismatched lighting profiles and physical Fn+L off and on",
+    "Custom Firmware 1.0 read-only identification, four saved color slots and detection of a dropped lighting save",
+    "120 s idle at 50 ms service intervals on BT1\u20133 and receiver, 271 to 73 control messages, same sleep deadline",
+    "Normal cadence on USB, low/unknown battery, disconnected, held, active or pending input, immediate cable changes across wrap",
+    "Both LED power pins lowered and SLEEPDEEP set before WFI at one- and two-minute deadlines",
+    "Emulator executed all 41 modified instruction sites in the original code region"
+  ]
+}

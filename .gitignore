@@ -1,0 +1,26 @@
+# SwiftPM, Xcode and local packages
+.build/
+.swiftpm/
+dist/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Controller images, exported profiles and automatic backups
+*.[bB][iI][nN]
+Backups/
+5075B VIA*.json
+* Before edit.json
+* Before DFU.json
+
+# Local signing material
+*.p12
+*.pfx
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile

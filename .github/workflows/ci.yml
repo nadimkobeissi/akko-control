@@ -1,0 +1,36 @@
+name: macOS
+
+on:
+  push:
+    branches: [main, public]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check for firmware images and exported profiles
+        run: |
+          if [[ -n "$(git ls-files -- ':(icase)*.bin')" ]] || git grep -q '"macroData"[[:space:]]*:' -- ':(icase)*.json'; then
+            echo "::error::Keep controller images and keyboard profiles out of Git."
+            exit 1
+          fi
+      - name: Check scripts and app metadata
+        run: |
+          plutil -lint Resources/Info.plist
+          for script in Scripts/*.sh Firmware/*.sh Firmware/custom/*.sh; do
+            bash -n "$script"
+          done
+          python3 -m compileall -q Scripts Firmware
+      - name: Run tests with simulated devices
+        run: make test
+      - name: Build and verify the signed app and updater
+        run: make app
